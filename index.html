@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#0a1c24">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>WARLINE | World Command</title><meta name="build" content="r1-command">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head><body>
+<canvas id="c"></canvas>
+<div id="rotate"><b>ROTATE YOUR PHONE</b><p>WARLINE is played in landscape.<br>قلّب جوالك بالعرض عشان تحكم العالم</p></div>
+
+<div id="loading">
+ <div class="brand">WARLINE<small>WORLD COMMAND</small></div>
+ <div class="barWrap"><div id="bar"></div></div>
+ <p id="tip">Drawing the planet…</p>
+ <div id="startBtns" class="hidden">
+  <button id="btnContinue" class="big hidden">▶ Continue campaign</button>
+  <button id="btnNew" class="big">☄ New campaign</button>
+ </div>
+</div>
+
+<div id="pickTitle" class="hidden">🌍 CHOOSE YOUR NATION<small>دوّر الكرة واضغط على دولة تحكمها</small></div>
+
+<div id="stat" class="hidden">
+ <div id="statName">—</div>
+ <div class="srow"><span>🪙</span><b id="sTreasury">0</b><span class="dim">+</span><b id="sIncome" class="dim">0</b><span class="dim">/mo</span></div>
+ <div class="srow"><span>⚔️</span><b id="sPower">0</b><span>🕊️</span><b id="sStab">70</b><span>📅</span><b id="sDate">—</b></div>
+</div>
+
+<div id="topBar" class="hidden">
+ <input id="search" type="search" placeholder="Search country… / ابحث" autocomplete="off">
+ <button id="btnPause">⏸</button>
+ <button id="btnMenu">☰</button>
+</div>
+<div id="searchResults"></div>
+
+<div id="wars" class="hidden"></div>
+<div id="ticker" class="hidden"><span id="tickTxt"></span></div>
+<div id="globeLabels"></div>
+<div id="msg" class="hidden"></div>
+
+<div id="sheet" class="hidden">
+ <div id="shHead">
+  <div id="shFlag">🏳️</div>
+  <div><div id="shName">Country</div><div id="shSub">—</div></div>
+  <button id="shClose">✕</button>
+ </div>
+ <div id="shBars"></div>
+ <div id="shActions"></div>
+</div>
+
+<div id="eventModal" class="modal hidden">
+ <div class="card">
+  <div id="evIcon">🌪️</div>
+  <h3 id="evTitle">Event</h3>
+  <p id="evBody">…</p>
+  <div id="evBtns"></div>
+ </div>
+</div>
+
+<div id="menuModal" class="modal hidden">
+ <div class="card">
+  <h3>WARLINE</h3>
+  <p class="dim" style="margin-bottom:12px">World Command · round 1</p>
+  <div id="menuBtns">
+   <button id="btnHelp">📖 How to play<br><small>كيف تلعب</small></button>
+   <button id="btnRestart">☄ New campaign<br><small>لعبة جديدة</small></button>
+   <button id="btnCloseMenu">✕ Close<br><small>سكّر</small></button>
+  </div>
+  <p class="foot">Built on Natural Earth data · free forever</p>
+ </div>
+</div>
+
+<div id="helpModal" class="modal hidden">
+ <div class="card">
+  <h3>HOW TO PLAY · كيف تلعب</h3>
+  <div class="helpTxt">
+   <p>🌍 Pick a nation. Every month it earns 🪙 coins. Spend them on <b>Economy</b> (more income) and <b>Military</b> (more power).</p>
+   <p>⚔️ Tap a foreign country to <b>attack</b> it, send a <b>gift</b>, or propose an <b>alliance</b>. Wars take months: stronger power wins the front.</p>
+   <p>🤖 The world moves without you: AI nations conquer each other, sign alliances and may come for you if you grow fast or look weak.</p>
+   <p>🕊️ Stability keeps income high and conquered lands calm. Wars drain it, peace restores it.</p>
+   <p>🏆 Own 15 countries to become a superpower. Lose your homeland and the campaign ends.</p>
+  </div>
+  <div id="menuBtns"><button id="btnCloseHelp">✕ Close · سكّر</button></div>
+ </div>
+</div>
+
+<div id="endModal" class="modal hidden">
+ <div class="card">
+  <div id="endIcon">🏆</div>
+  <h3 id="endTitle">SUPERPOWER</h3>
+  <p id="endBody">…</p>
+  <div id="menuBtns">
+   <button id="btnEndGo">🌍 Keep playing<br><small>كمّل لعب</small></button>
+   <button id="btnEndNew">☄ New campaign<br><small>لعبة جديدة</small></button>
+  </div>
+ </div>
+</div>
+
+<script src="countries.js"></script>
+<script type="module" src="game.js"></script>
+</body></html>
