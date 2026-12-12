@@ -352,7 +352,7 @@ function tickWars(){
  for(const w of [...S.wars]){
   let A=ownerPow(w.a),D=ownerPow(w.d,w.targetIso);
   D+=alliesPow(w.d);
-  const delta=((A-D)/(A+D))*45+(Math.random()-0.5)*14;
+  const delta=clamp(((A-D)/(A+D))*45+(Math.random()-0.5)*14,-12,12);
   w.prog=clamp(w.prog+delta,-100,100);
   w.age=(w.age||0)+1;
   if(w.prog>=100)endWar(w,true);
