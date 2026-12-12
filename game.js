@@ -66,6 +66,7 @@ function ownerName(o){const c=BYISO[o];return c?c.n:o;}
 // ---------- three / globe ----------
 const renderer=new THREE.WebGLRenderer({canvas:$('c'),antialias:true});
 renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.setClearColor(0x08161d);
 const scene=new THREE.Scene();
 const cam=new THREE.PerspectiveCamera(42,innerWidth/innerHeight,0.1,100);
 cam.position.set(0,0,3);
@@ -319,7 +320,7 @@ function afterAction(){save();globe.dirty=true;renderSheet();renderStat();render
 // ---------- wars ----------
 function startWar(a,d,targetIso){
  if(atWar(a,d))return;
- S.wars.push({a,d,targetIso,prog:0});
+ S.wars.push({a,d,targetIso,prog:0,age:0});
  const an=a===S.you?'You':ownerName(a),dn=d===S.you?'you':ownerName(d);
  news(`⚔️ <b>${an}</b> declared war on <b>${dn}</b> over ${BYISO[targetIso].n}`);
  if(d===S.you)toast(`🚨 ${ownerName(a)} declared war on you!`);
@@ -353,8 +354,9 @@ function tickWars(){
   D+=alliesPow(w.d);
   const delta=((A-D)/(A+D))*30+(Math.random()-0.5)*14;
   w.prog=clamp(w.prog+delta,-100,100);
+  w.age=(w.age||0)+1;
   if(w.prog>=100)endWar(w,true);
-  else if(w.prog<=-100)endWar(w,false);
+  else if(w.prog<=-100||w.age>48)endWar(w,false);
  }
 }
 
@@ -367,20 +369,20 @@ function tickAI(){
   ow.pwMul=Math.min(2.2,ow.pwMul*1.0025);
   if(S.wars.some(w=>w.a===o||w.d===o))continue;
   // alliances
-  if(ow.allies.length<2&&Math.random()<0.03){
+  if(ow.allies.length<2&&Math.random()<0.008){
    const cand=COUNTRIES.filter(x=>{const oo=x.iso;return oo!==o&&oo!==S.you&&!S.owners[oo].elim&&!isAlly(o,oo)&&!atWar(o,oo)&&S.owners[oo].allies.length<2&&Math.abs(ownerPow(oo)-ownerPow(o))<ownerPow(o)*0.8+30;});
    if(cand.length&&Math.random()<0.5){const p=cand[(Math.random()*cand.length)|0].iso;
     ow.allies.push(p);S.owners[p].allies.push(o);
     news(`🤝 <b>${ownerName(o)}</b> and <b>${ownerName(p)}</b> signed an alliance`);}
   }
-  if(ow.allies.length&&Math.random()<0.012){
+  if(ow.allies.length&&Math.random()<0.004){
    const p=ow.allies[0];ow.allies.shift();S.owners[p].allies=S.owners[p].allies.filter(x=>x!==o);
    news(`💔 <b>${ownerName(o)}</b> left its alliance with <b>${ownerName(p)}</b>`);
   }
   // wars
   const myPow=ownerPow(o);
   const wantPlayer=S.you&&S.rel[o]<-25&&myPow>myP*1.15;
-  if(Math.random()<(wantPlayer?0.09:0.05)){
+  if(Math.random()<(wantPlayer?0.05:0.008)){
    // choose target country in range
    const mine=countriesOf(o);if(!mine.length)continue;
    let best=null,bestScore=1e9;
@@ -593,6 +595,9 @@ function loop(t){
 }
 requestAnimationFrame(loop);
 setInterval(monthTick,3500);
+
+// debug/testing handle
+window.__WL={get S(){return S},ownerPow,countriesOf,selectCountry,tick:monthTick,newGame,startGame,faceCountry};
 
 // ---------- boot ----------
 function startGame(capIso){
