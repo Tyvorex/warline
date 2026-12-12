@@ -559,7 +559,7 @@ function renderLabels(){
  // priority: selected, wars, mine, then rest
  const pri=x=>x.c.iso===sel?0:(S&&S.wars.some(w=>w.targetIso===x.c.iso))?1:(S&&S.you&&S.ctry[x.c.iso].o===S.you)?2:3;
  cand.sort((a,b)=>pri(a)-pri(b)||a.dc-b.dc);
- const maxL=innerWidth<760?7:labelPool.length;
+ const maxL=innerWidth<1000?6:labelPool.length;
  for(const x of cand){if(top.length>=maxL)break;top.push(x);}
  for(let k=0;k<labelPool.length;k++){
   const el=labelPool[k];
