@@ -382,7 +382,7 @@ function tickAI(){
   // wars
   const myPow=ownerPow(o);
   const wantPlayer=S.you&&S.rel[o]<-25&&myPow>myP*1.15;
-  if(Math.random()<(wantPlayer?0.04:0.003)){
+  if(Math.random()<(wantPlayer?0.04:0.006)){
    // choose target country in range
    const mine=countriesOf(o);if(!mine.length)continue;
    let best=null,bestScore=1e9;
