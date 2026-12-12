@@ -352,7 +352,7 @@ function tickWars(){
  for(const w of [...S.wars]){
   let A=ownerPow(w.a),D=ownerPow(w.d,w.targetIso);
   D+=alliesPow(w.d);
-  const delta=((A-D)/(A+D))*30+(Math.random()-0.5)*14;
+  const delta=((A-D)/(A+D))*45+(Math.random()-0.5)*14;
   w.prog=clamp(w.prog+delta,-100,100);
   w.age=(w.age||0)+1;
   if(w.prog>=100)endWar(w,true);
@@ -382,7 +382,7 @@ function tickAI(){
   // wars
   const myPow=ownerPow(o);
   const wantPlayer=S.you&&S.rel[o]<-25&&myPow>myP*1.15;
-  if(Math.random()<(wantPlayer?0.05:0.008)){
+  if(Math.random()<(wantPlayer?0.04:0.003)){
    // choose target country in range
    const mine=countriesOf(o);if(!mine.length)continue;
    let best=null,bestScore=1e9;
@@ -396,7 +396,7 @@ function tickAI(){
     const score=dp+d*0.01;
     if(score<bestScore){bestScore=score;best=t;}
    }
-   if(best&&myPow>bestScore*0.85)startWar(o,S.ctry[best.iso].o,best.iso);
+   if(best&&myPow>bestScore*1.15)startWar(o,S.ctry[best.iso].o,best.iso);
   }
  }
 }
